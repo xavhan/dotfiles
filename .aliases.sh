@@ -4,7 +4,6 @@
 alias reload="source $HOME/.zshrc"
 alias c="clear"
 alias r="clear && reload"
-alias t="task"
 alias $=""  # lets you paste "$ cmd" snippets as-is
 
 # ─── Edit config ─────────────────────────────────────────────────────────────
@@ -14,7 +13,6 @@ alias gitconfig="vim ~/.gitconfig"
 alias brewconfig="vim ~/Brewfile"
 
 # ─── Daily maintenance ───────────────────────────────────────────────────────
-unalias goodmorning 2>/dev/null  # an old alias in open shells would break reload
 goodmorning() {
   brew upgrade --yes --greedy-auto-updates; brew autoremove; brew cleanup --prune=7
   mas upgrade
@@ -45,7 +43,6 @@ alias gbclean='git fetch -p && git branch -vv | awk "/: gone]/{print \$1}" | xar
 # Commits
 alias gfix="gcmsg 'fix: -'"
 alias gcblank='git commit -m "empty commit" --allow-empty'
-alias gempty="gcmsg 'trigger deploy' --allow-empty"
 
 # Diff against dev
 alias gdd="gd dev"

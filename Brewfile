@@ -73,8 +73,6 @@ brew "ranger"
 brew "spaceship"
 # Easiest, most secure way to use WireGuard and 2FA
 brew "tailscale"
-# Feature-rich console based todo list manager
-brew "task"
 # Official tldr client written in Rust
 brew "tlrc"
 # Terminal multiplexer
