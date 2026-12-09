@@ -1,26 +1,55 @@
-[user]
-	name = Xavier Haniquaut
-	email = 1308790+xavhan@users.noreply.github.com
+# Identity lives in ~/.gitconfig.local (private, not in this repo)
+[include]
+	path = ~/.gitconfig.local
+
+[branch]
+	sort = -committerdate
+
+[tag]
+        sort = version:refname
+
+[diff]
+	algorithm = histogram
+	colorMoved = plain
+	mnemonicPrefix = true
+	renames = true
+
 [push]
-	default = tracking
+	default = simple
+	autoSetupRemote = true
 	followTags = true
+
+[fetch]
+	prune = true
+	pruneTags = true
+	all = true
+
+[rerere]
+	enabled = true
+	autoupdate = true
+
+[rebase]
+	autoSquash = true
+	autoStash = true
+	updateRefs = true
+
 [pull]
-	rebase = merges
+	rebase = true
+
 [status]
 	showUntrackedFiles = all
-[branch]
-	autosetuprebase = always
-[init]
-	defaultBranch = main
-[help]
-	autocorrect = prompt
+
 [alias]
 	has = branch --contains
 	dm = log origin/master..HEAD --oneline --no-merges
-	dms = log origin/master..origin/staging --oneline --no-merges
 	sha = rev-parse HEAD
-# [blame]
-	# ignoreRevsFile = .git-blame-ignore-revs
+
+[blame]
+	ignoreRevsFile = .git-blame-ignore-revs
+
 # work overrides
 [includeIF "gitdir:~/dev/work/"]
    	path = ~/work.gitconfig
+
+[init]
+	defaultBranch = main

@@ -1,32 +1,24 @@
-DOTFILES_FOLDER="$1"
-cd $DOTFILES_FOLDER
+#!/bin/bash
+# Copy dotfiles from $HOME into the repo, then commit and push.
+# Usage: ./backup_dotfiles.sh ~/dev/dotfiles
+set -euo pipefail
 
-# create a timestamp alias for the commit message
-timestamp() {
-  date +"%d-%m-%Y @ %T"
-}
-repo() {
-  git config --get remote.origin.url
-}
+DOTFILES_FOLDER="${1:?usage: $0 <dotfiles repo folder>}"
+cd "$DOTFILES_FOLDER"
 
-# files to backup
-cp ~/.vimrc $DOTFILES_FOLDER
-cp ~/.gitconfig $DOTFILES_FOLDER
-cp ~/work.gitconfig $DOTFILES_FOLDER
-cp ~/.zshrc $DOTFILES_FOLDER
-cp ~/.aliases.sh $DOTFILES_FOLDER
-brew bundle dump --force
-cp ~/Brewfile $DOTFILES_FOLDER
+# cargo skipped: dump fails without a default rustup toolchain
+brew bundle dump --force --file="$HOME/Brewfile" --tap --formula --cask --mas --vscode
 
-# pull & push
-if [[ `git status --porcelain` ]]; then
-    git stash --quiet
-    git pull --rebase --quiet
-    git stash pop --quiet
-    git add --all > /dev/null
-    git commit -m "Update: $(timestamp)" --quiet
-    git push --quiet
-    echo "Dotfiles Updated on ( $(repo) )"
-else
-    echo "Nothin to update"
+# Private on purpose, never add: ~/.aliases.local.sh ~/.gitconfig.local
+cp ~/.vimrc ~/.gitconfig ~/.zshrc ~/.aliases.sh ~/Brewfile ~/backup_dotfiles.sh .
+
+if [[ -z $(git status --porcelain) ]]; then
+  echo "Nothing to update"
+  exit 0
 fi
+
+git add --all
+git commit --quiet -m "Update: $(date +'%d-%m-%Y @ %T')"
+git pull --rebase --quiet
+git push --quiet
+echo "Dotfiles updated on $(git config --get remote.origin.url)"

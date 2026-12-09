@@ -1,54 +1,58 @@
 Xav's Dotfiles
 ==============
 
-Inspired from this article: https://dev.to/tgifelix/backup-your-dotfiles-with-version-control-239f
+My macOS setup: zsh + oh-my-zsh + spaceship prompt, git config, vim, and a Brewfile.
+Inspired by [this article](https://dev.to/tgifelix/backup-your-dotfiles-with-version-control-239f).
 
-Do not edit dotfiles included in this repo, those are backed up from my machines
+Files here are copied from my machine by `backup_dotfiles.sh`: edit them in `$HOME`, not here.
 
-[NEED TO BE REFRESHED] Install process (and copy my dotfiles)
---------------------------------------
+| File | What |
+|---|---|
+| `.zshrc` | Shell setup: env, prompt, oh-my-zsh plugins, PATH |
+| `.aliases.sh` | Aliases + `goodmorning` (update brew/mas/rustup/omz/gh, clean old Rust builds) |
+| `.gitconfig` | Git defaults (rebase pulls, rerere, pruning, histogram diffs…) |
+| `.vimrc` | Minimal vim |
+| `Brewfile` | Everything installed via Homebrew / App Store / VS Code |
+| `backup_dotfiles.sh` | Copies the files above here, commits and pushes |
+
+Private files (not in this repo)
+--------------------------------
+
+Loaded if they exist, so identities and work stuff stay off GitHub:
+
+- `~/.gitconfig.local`: `[user]` name and email
+- `~/work.gitconfig`: overrides for repos under `~/dev/work/`
+- `~/.aliases.local.sh`: machine/work-specific aliases
+
+Install on a new Mac
+--------------------
 
 ```sh
-# get brew
+# Homebrew
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-
-# add it to PATH
-echo '# Set PATH, MANPATH, etc., for Homebrew.' >> /Users/xavierhaniquaut/.zprofile
-echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> /Users/xavierhaniquaut/.zprofile
 eval "$(/opt/homebrew/bin/brew shellenv)"
+echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> ~/.zprofile
 
-# get the repo
-mkdir dev
-cd dev
-git clone https://github.com/xavhan/dotfiles
+# oh-my-zsh first: its installer replaces ~/.zshrc
+sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/install.sh)" "" --unattended
+git clone https://github.com/ntnyq/omz-plugin-pnpm ~/.oh-my-zsh/custom/plugins/pnpm
 
-# install the backup script
-cp dotfiles/backup_dotfiles.sh ~/backup_dotfiles.sh
+# Dotfiles (overwrites existing ones)
+git clone https://github.com/xavhan/dotfiles ~/dev/dotfiles
+cd ~/dev/dotfiles
+cp .zshrc .aliases.sh .gitconfig .vimrc Brewfile backup_dotfiles.sh ~/
 
-# beware that below is going to overide your dotfiles
-cp dotfiles/.vimrc ~/.vimrc
-cp dotfiles/.gitconfig ~/.gitconfig
-cp dotfiles/work.gitconfig ~/work.gitconfig
-cp dotfiles/.zshrc ~/.zshrc
-cp dotfiles/.aliases.sh ~/.aliases.sh
-cp dotfiles/Brewfile ~/Brewfile
+# Apps and tools
+brew bundle --file ~/Brewfile
 
-# start the install process
-cd ~
-brew bundle
-
-# zsh as default shell
-chsh -s /usr/local/bin/zsh
-
-# install oh-my-zsh
-sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+# Identity
+git config --file ~/.gitconfig.local user.name "Your Name"
+git config --file ~/.gitconfig.local user.email "you@example.com"
 ```
 
-Backup process
---------------
+Back up
+-------
 
 ```sh
-~/backup_dotfiles.sh <repo path>
-#
 ~/backup_dotfiles.sh ~/dev/dotfiles
 ```

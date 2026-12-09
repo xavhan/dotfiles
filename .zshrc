@@ -1,50 +1,23 @@
-# Fig pre block. Keep at the top of this file.
-[[ -f "$HOME/.fig/shell/zshrc.pre.zsh" ]] && builtin source "$HOME/.fig/shell/zshrc.pre.zsh"
-export PATH=/usr/local/bin:$PATH
-export PATH=$HOME/bin:$PATH
-
-export DATE=$(date +%Y-%m-%d)
-
-export ZSH=$HOME/.oh-my-zsh
-
+# ─── Environment ─────────────────────────────────────────────────────────────
+export LANG=en_US.UTF-8
 export LESS="-RFX"
-
-# install: https://github.com/spaceship-prompt/spaceship-prompt
-source "$HOME/.zsh/spaceship/spaceship.zsh"
-
-
-COMPLETION_WAITING_DOTS="true"
-HOMEBREW_NO_ENV_HINTS="false"
-
+export PRETTIER_EXPERIMENTAL_CLI=1
 HISTORY_IGNORE="(ls|cd|pwd|exit|cd ..|..|...)"
 
-plugins=(
-    brew
-    git
-    gh
-    z
-    yarn
-    taskwarrior
-)
+# ─── Prompt ──────────────────────────────────────────────────────────────────
+source /opt/homebrew/opt/spaceship/spaceship.zsh
 
+# ─── oh-my-zsh ───────────────────────────────────────────────────────────────
+export ZSH=$HOME/.oh-my-zsh
+plugins=(brew direnv gh git macos pnpm web-search z)
 source $ZSH/oh-my-zsh.sh
 
-export LANG=en_US.UTF-8
+# ─── PATH ────────────────────────────────────────────────────────────────────
+export PNPM_HOME="$HOME/Library/pnpm"
+export PATH="$HOME/.local/bin:$PNPM_HOME:/usr/local/bin:$PATH:$HOME/.rvm/bin"
+[[ -f ~/.moon/bin/env ]] && . ~/.moon/bin/env
+eval "$(fnm env --use-on-cd --shell zsh)"
 
+# ─── Aliases ─────────────────────────────────────────────────────────────────
 source ~/.aliases.sh
-
-eval "$(fnm env --use-on-cd)"
-
-_gt_yargs_completions()
-{
-  local reply
-  local si=$IFS
-  IFS=$'
-' reply=($(COMP_CWORD="$((CURRENT-1))" COMP_LINE="$BUFFER" COMP_POINT="$CURSOR" /opt/homebrew/bin/gt --get-yargs-completions "${words[@]}"))
-  IFS=$si
-  _describe 'values' reply
-}
-compdef _gt_yargs_completions gt
-
-# Fig post block. Keep at the bottom of this file.
-[[ -f "$HOME/.fig/shell/zshrc.post.zsh" ]] && builtin source "$HOME/.fig/shell/zshrc.post.zsh"
+[[ -f ~/.aliases.local.sh ]] && source ~/.aliases.local.sh  # private, not in dotfiles

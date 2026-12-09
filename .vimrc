@@ -8,4 +8,4 @@ set ignorecase
 set incsearch
 set noswapfile
 
-set rtp+=/usr/local/opt/fzf
+set rtp+=/opt/homebrew/opt/fzf
