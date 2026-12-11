@@ -14,19 +14,39 @@ alias brewconfig="vim ~/Brewfile"
 
 # ─── Daily maintenance ───────────────────────────────────────────────────────
 goodmorning() {
-  HOMEBREW_NO_UPGRADE_AUTO_UPDATES_CASKS=1 brew upgrade --yes; brew autoremove; brew cleanup --prune=7
-  mas upgrade
-  rustup update
+  local d
+  _gm() { print -P "\n%B%F{blue}==> $1%f%b"; }
 
+  _gm brew
+  HOMEBREW_NO_UPGRADE_AUTO_UPDATES_CASKS=1 brew upgrade --quiet --yes; brew autoremove; brew cleanup --prune=7
+
+  _gm rust
+  rustup update 2>&1 | grep -v '^info:\|unchanged'
   # Delete Rust target/ dirs under ~/dev with no build in 30 days
-  local d; for d in ~/dev/**/Cargo.toml(N:h); do
+  for d in ~/dev/**/Cargo.toml(N:h); do
     [[ -d $d/target && ! -L $d/target && -z $(command find $d/target -maxdepth 2 -mtime -30 -print -quit) ]] &&
       { echo "rm $(du -sh $d/target)"; rm -rf $d/target; }
   done
 
-  "$ZSH/tools/upgrade.sh"
-  gh extension upgrade --all
-  softwareupdate --list
+  _gm "work repos"
+  # Fast-forward each ~/dev/work repo's default branch, checked out or not
+  local b; for d in ~/dev/work/*/.git(N/:h); do
+    git -C $d remote get-url origin &>/dev/null || continue  # local-only repo
+    b=$(git -C $d symbolic-ref --short refs/remotes/origin/HEAD 2>/dev/null); b=${b#origin/}; b=${b:-main}
+    if [[ $(git -C $d branch --show-current) == $b ]]; then git -C $d pull -q --ff-only
+    else git -C $d fetch -q origin $b:$b; fi && echo "✓ ${d:t} ($b)" || echo "✗ ${d:t} ($b)"
+  done
+
+  _gm oh-my-zsh
+  "$ZSH/tools/upgrade.sh" -v minimal
+
+  _gm gh
+  gh extension upgrade --all 2>&1 | grep -v 'already up to date'
+
+  _gm macOS
+  softwareupdate --list 2>&1 | grep -v '^Software Update Tool\|^Finding available\|^$'
+
+  unfunction _gm
 }
 
 # ─── Git ─────────────────────────────────────────────────────────────────────
