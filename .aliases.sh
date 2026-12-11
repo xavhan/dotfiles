@@ -14,7 +14,7 @@ alias brewconfig="vim ~/Brewfile"
 
 # ─── Daily maintenance ───────────────────────────────────────────────────────
 goodmorning() {
-  brew upgrade --yes --greedy-auto-updates; brew autoremove; brew cleanup --prune=7
+  HOMEBREW_NO_UPGRADE_AUTO_UPDATES_CASKS=1 brew upgrade --yes; brew autoremove; brew cleanup --prune=7
   mas upgrade
   rustup update
 

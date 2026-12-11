@@ -94,7 +94,7 @@ brew "jkfran/killport/killport", trusted: true
 # Stripe CLI utility
 brew "stripe/stripe-cli/stripe", trusted: true
 # Password manager that keeps all passwords secure behind one password
-cask "1password", pin: true
+cask "1password"
 # Command-line interface for 1Password
 cask "1password-cli"
 # Android SDK component
@@ -104,11 +104,11 @@ cask "claude"
 # AI-powered translator
 cask "deepl"
 # Voice and text chat software
-cask "discord", pin: true
+cask "discord"
 # App to build and share containerised applications and microservices
 cask "docker-desktop"
 # Client for the Dropbox cloud storage service
-cask "dropbox", pin: true
+cask "dropbox"
 # Launcher for *Epic Games* games
 cask "epic-games"
 # Downloads subtitles for movies
@@ -122,23 +122,23 @@ cask "font-iosevka"
 # Five monospaced coding families with matching character widths
 cask "font-monaspace"
 # Web browser
-cask "google-chrome", pin: true
+cask "google-chrome"
 # Chromium-based web browser
 cask "helium-browser"
 # Terminal built on web technologies
-cask "hyper", pin: true
+cask "hyper"
 # Tool to optimise images to a smaller size
-cask "imageoptim", pin: true
+cask "imageoptim"
 # Wallet desktop application to maintain multiple cryptocurrencies
 cask "ledger-wallet"
 # Animated screen capture application
 cask "licecap"
 # App to manage software development and track bugs
-cask "linear", pin: true
+cask "linear"
 # Software for Logitech devices
 cask "logi-options+"
 # Screen and video recording software
-cask "loom", pin: true
+cask "loom"
 # Reverse proxy, secure introspectable tunnels to localhost
 cask "ngrok"
 # Calendar for professionals and teams
@@ -146,33 +146,33 @@ cask "notion-calendar"
 # Email client integrated with Notion workspace
 cask "notion-mail"
 # Knowledge base that works on top of a local folder of plain text Markdown files
-cask "obsidian", pin: true
+cask "obsidian"
 # Home media server
 cask "plex-media-server"
 # Control your tools with a few keystrokes
-cask "raycast", pin: true
+cask "raycast"
 # Terminal multiplexer with persistent sessions
 cask "rex-app"
 # Build, run, and govern agents across the software development lifecycle
 cask "docker/tap/sbx", trusted: true
 # Instant messaging application focusing on security
-cask "signal", pin: true
+cask "signal"
 # Team communication and collaboration software
-cask "slack", pin: true
+cask "slack"
 # File sharing network
 cask "soulseek"
 # Music streaming service
-cask "spotify", pin: true
+cask "spotify"
 # To-do list
-cask "todoist-app", pin: true
+cask "todoist-app"
 # Web browser focusing on security
-cask "tor-browser", pin: true
+cask "tor-browser"
 # Open-source BitTorrent client
-cask "transmission", pin: true
+cask "transmission"
 # Open-source code editor
-cask "visual-studio-code", pin: true
+cask "visual-studio-code"
 # Multimedia player
-cask "vlc", pin: true
+cask "vlc"
 # Menu bar toolkit with keep-awake, system monitor and volume mixer
 cask "vorssaint"
 vscode "4ops.terraform"
